@@ -1,6 +1,21 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import {
+  InsertUser,
+  users,
+  gameRooms,
+  InsertGameRoom,
+  gamePlayers,
+  InsertGamePlayer,
+  gameSessions,
+  InsertGameSession,
+  gameRules,
+  InsertGameRule,
+  playerStats,
+  InsertPlayerStats,
+  gameInvitations,
+  InsertGameInvitation,
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +104,153 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+/**
+ * Game Room Queries
+ */
+export async function createGameRoom(data: InsertGameRoom) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(gameRooms).values(data);
+  return result;
+}
+
+export async function getGameRoomByCode(code: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(gameRooms).where(eq(gameRooms.code, code)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getGameRoomById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(gameRooms).where(eq(gameRooms.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getUserGameRooms(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const result = await db.select().from(gameRooms).where(eq(gameRooms.ownerId, userId));
+  return result;
+}
+
+export async function updateGameRoom(id: number, data: Partial<InsertGameRoom>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(gameRooms).set(data).where(eq(gameRooms.id, id));
+}
+
+/**
+ * Game Player Queries
+ */
+export async function addPlayerToRoom(data: InsertGamePlayer) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(gamePlayers).values(data);
+  return result;
+}
+
+export async function getRoomPlayers(roomId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const result = await db.select().from(gamePlayers).where(eq(gamePlayers.roomId, roomId));
+  return result;
+}
+
+export async function getPlayerStats(userId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  
+  const result = await db.select().from(playerStats).where(eq(playerStats.userId, userId)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function updatePlayerStats(userId: number, data: Partial<InsertPlayerStats>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const existing = await getPlayerStats(userId);
+  if (!existing) {
+    await db.insert(playerStats).values({ userId, ...data });
+  } else {
+    await db.update(playerStats).set(data).where(eq(playerStats.userId, userId));
+  }
+}
+
+/**
+ * Game Session Queries
+ */
+export async function createGameSession(data: InsertGameSession) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(gameSessions).values(data);
+  return result;
+}
+
+export async function updateGameSession(id: number, data: Partial<InsertGameSession>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(gameSessions).set(data).where(eq(gameSessions.id, id));
+}
+
+/**
+ * Game Rules Queries
+ */
+export async function getRoomRules(roomId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const result = await db.select().from(gameRules).where(eq(gameRules.roomId, roomId));
+  return result;
+}
+
+export async function setRoomRule(data: InsertGameRule) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const existing = await db.select().from(gameRules)
+    .where(and(eq(gameRules.roomId, data.roomId), eq(gameRules.ruleName, data.ruleName)))
+    .limit(1);
+  
+  if (existing.length > 0) {
+    await db.update(gameRules).set(data).where(eq(gameRules.id, existing[0].id));
+  } else {
+    await db.insert(gameRules).values(data);
+  }
+}
+
+/**
+ * Invitation Queries
+ */
+export async function createInvitation(data: InsertGameInvitation) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(gameInvitations).values(data);
+  return result;
+}
+
+export async function getUserInvitations(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const result = await db.select().from(gameInvitations).where(eq(gameInvitations.invitedUserId, userId));
+  return result;
+}
+
+export async function updateInvitation(id: number, status: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.update(gameInvitations).set({ status: status as any }).where(eq(gameInvitations.id, id));
+}
