@@ -4,9 +4,9 @@ Eine interaktive Web-Plattform für Kartenspiele mit Freunden in privaten Räume
 
 ## 🚀 Schnell starten
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Connerresir/spieleabend-online)
+**⚡ [KLICK HIER: START_HERE.md](./START_HERE.md) - Nur 3 Schritte!**
 
-**Siehe [QUICK_DEPLOY.md](./QUICK_DEPLOY.md) für Anleitung**
+Oder: [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Connerresir/spieleabend-online)
 
 ## Features
 
