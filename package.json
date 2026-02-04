@@ -1,6 +1,7 @@
 {
-  "name": "card-game-platform",
+  "name": "spieleabend-online",
   "version": "1.0.0",
+  "description": "Multiplayer Kartenspiel-Plattform für Spieleabende mit Freunden",
   "type": "module",
   "license": "MIT",
   "scripts": {
