@@ -1,0 +1,67 @@
+{
+  "name": "Spieleabend Online",
+  "description": "Multiplayer Kartenspiel-Plattform für Spieleabende mit Freunden",
+  "repository": "https://github.com/Connerresir/spieleabend-online",
+  "keywords": ["kartenspiele", "multiplayer", "nodejs", "react"],
+  "env": [
+    {
+      "key": "NODE_ENV",
+      "value": "production"
+    },
+    {
+      "key": "DATABASE_URL",
+      "description": "MySQL Connection String (z.B. von PlanetScale)",
+      "required": true
+    },
+    {
+      "key": "JWT_SECRET",
+      "description": "Zufälliger Secret Key für Session Cookies",
+      "required": true,
+      "generator": "openssl"
+    },
+    {
+      "key": "VITE_APP_ID",
+      "description": "Manus OAuth App ID",
+      "required": true
+    },
+    {
+      "key": "OAUTH_SERVER_URL",
+      "value": "https://api.manus.im"
+    },
+    {
+      "key": "VITE_OAUTH_PORTAL_URL",
+      "value": "https://portal.manus.im"
+    },
+    {
+      "key": "BUILT_IN_FORGE_API_URL",
+      "value": "https://api.manus.im"
+    },
+    {
+      "key": "BUILT_IN_FORGE_API_KEY",
+      "description": "Manus API Key",
+      "required": true
+    },
+    {
+      "key": "VITE_FRONTEND_FORGE_API_KEY",
+      "description": "Manus Frontend API Key",
+      "required": true
+    },
+    {
+      "key": "VITE_FRONTEND_FORGE_API_URL",
+      "value": "https://api.manus.im"
+    },
+    {
+      "key": "OWNER_NAME",
+      "description": "Dein Name",
+      "required": true
+    },
+    {
+      "key": "OWNER_OPEN_ID",
+      "description": "Deine Manus Open ID",
+      "required": true
+    }
+  ],
+  "buildCommand": "pnpm install && pnpm build",
+  "startCommand": "pnpm start",
+  "plan": "free"
+}

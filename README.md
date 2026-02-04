@@ -2,6 +2,12 @@
 
 Eine interaktive Web-Plattform für Kartenspiele mit Freunden in privaten Räumen. Spiele Bullshit, Schwimmen, Blackjack, Poker und UNO in Echtzeit mit Freunden!
 
+## 🚀 Schnell starten
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Connerresir/spieleabend-online)
+
+**Siehe [QUICK_DEPLOY.md](./QUICK_DEPLOY.md) für Anleitung**
+
 ## Features
 
 ✨ **5 Kartenspiele**
